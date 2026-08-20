@@ -1,27 +1,20 @@
 x = 121
 
-bob = str(x)
-bob_first = 0
-bob_last = len(bob) - 1
+    def isPalindrome(self, x: int) -> bool:
+        bob = str(x)
+        bob_first = 0
 
-while True:
+        while True:
+            bob_last = len(bob) - 1
+            
+            if len(bob) <= 1:
+                return True
 
-    print(bob[bob_first] if len(bob) > 1 else None)
-    print(bob[bob_last] if len(bob) > 1 else None) 
+            elif bob[bob_first] == bob[bob_last]:
+                bob = bob[bob_first + 1:bob_last]
 
+            else:
+                return False
 
-    if len(bob) <= 1:
-        print('hee hee')
-        print(bob)
-        break
-    
-    elif bob[bob_first] == bob[bob_last]:
-        bob = bob[bob_first + 1:bob_last]
-        print(bob)
-        print(len(bob))
-    else:
-        print('peepee')
-        print(bob) 
-        break
 
 
