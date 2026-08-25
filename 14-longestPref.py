@@ -17,7 +17,7 @@
 
 
 
-strs = ["dog","racecar","car"]
+strs = ["aaa","aa","aaa"]
 
 bob = strs[0]
 
@@ -32,6 +32,10 @@ for n in strs:
 
         if len(bob) == 0:
             break
+        elif c > len(bob)-1:
+            break
+        
+
         elif n[c] == bob[c]:
             pp = pp + v
         else:
