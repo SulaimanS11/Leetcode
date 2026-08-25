@@ -1,7 +1,7 @@
 x = 121
 
 bob_str = str(x)
-bob = bob_str[::-1]
+bob = "".join(reversed(bob_str))
 
 print(bob)
 
