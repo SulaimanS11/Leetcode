@@ -7,6 +7,6 @@ nums = [1,2,3,1]
 for n in nums:
     for j in nums:
         if n == j:
-            return False
+            return True
 
-return True
+return False
