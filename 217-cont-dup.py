@@ -6,7 +6,7 @@ nums = [1,2,3,1]
 
 for c,v in enumerate(nums):
     for j in nums[c+1:]:
-        if n == j:
+        if j == v:
             return True
 
 return False
