@@ -26,3 +26,13 @@ print(len(nums))
 # need to remember that .sort() sorts the list IN PLACE then returns None
 # if I want to sort a list then assign that new sorted list to a variable i need to use the method sorted(nums)
 # that way I dont run into a typeerror iterating through the new variable
+#
+#
+#
+#
+# The best way is to take the sum of nums then the sum of the range of the len of nums (plus 1) then subtract
+# this gives the difference which is the missing number obviously
+#
+#
+# and obviously you add +1 to the len cuz range goes from 0 to n NOT INCLUDING n
+# therefore we add the 1
