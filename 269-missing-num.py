@@ -21,3 +21,8 @@ for c, v in enumerate(nums):
 
 print(len(nums))
 
+
+
+# need to remember that .sort() sorts the list IN PLACE then returns None
+# if I want to sort a list then assign that new sorted list to a variable i need to use the method sorted(nums)
+# that way I dont run into a typeerror iterating through the new variable
