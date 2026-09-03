@@ -36,7 +36,7 @@ inner_pointer = 0
 outter_pointer = 0
 current_pos = matrix[outter_pointer][inner_pointer]
 
-visited = []
+visited = [current_pos]
 
 # go till rightmost_ind or visited
 # from ri go to bottom_dep or visited
@@ -49,8 +49,6 @@ visited = []
 # while not all the nodes have been visited
 
 while len(visited) != (len(matrix) * len(matrix[0])):
-
-    visited.append(current_pos)
 
     while (inner_pointer + 1 <= rightmost_ind) and (matrix[outter_pointer][inner_pointer+1] not in visited):
         inner_pointer +=1
