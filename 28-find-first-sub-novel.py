@@ -9,25 +9,34 @@
 
 haystack = "sadbutsad", needle = "sad"
 index_curr = 0
+bob = -1
+needle_ind = 0
+
+
+
+if index_curr == len(haystack):
+    return -1
+
+if needle == ""
+    return -1
 
 while True:
-    
-    if haystack[index_curr] == needle[0] and (bob >= 0):
-        bob = index_curr
+    if haystack[index_curr] == needle[0]:
+        if bob != -1:
+            bob = index_curr
+            index_curr += 1
+            needle_ind += 1
 
-    elif needle_ind == (len(needle) - 1):
-        return bob
-    
-    elif (bob >= 0) and haystack[index_curr + 1] == needle[needle_ind + 1]:
-        index_curr += 1
-        needle_ind += 1
-
-    elif index_curr == len(haystack):
-        return -1
 
     else:
-        bob = -1
-        index_curr += 1
-        needle_ind = 0
+        if 
+        
 
+
+        
+        elif haystack[index_curr] == needle[needle_ind]:
+            index_curr += 1
+            needle_ind += 1
+
+        
 
