@@ -24,7 +24,8 @@ while matrix:
         for n in matrix:
             bob.append(n.pop())
     # step 3
-    bob += matrix.pop()[::-1]
+    if matrix:
+        bob += matrix.pop()[::-1]
     # step 4
     if matrix and matrix[0]:
         for n in matrix[::-1]:
