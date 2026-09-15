@@ -15,18 +15,16 @@ def numIslands(self, grid -> int):
     # idk man something like add left right down to deque
     # 
     def bfs(i, j):
-
-        current_pos = grid[i][j]
         bob = deque()
 
         # not a while loop like i though it is a recursive alg obviously
 
 
-        if i < 0 or j < 0 or i >= m or j >= n or grid[i][q] != '1':
+        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1':
             return
 
         else:
-            current_pos = 'o'
+            grid[i][j] = 'o'
 
             bfs(i,j+1)
             bfs(i,j-1)
