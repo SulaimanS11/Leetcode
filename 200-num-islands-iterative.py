@@ -1,0 +1,37 @@
+from collections import deque
+
+def NumIslandsTeoday(grid):
+
+    if not grid:
+        return 0
+
+    def bfs(r,c):
+        q = deque()
+        visited.add((r,c))
+        q.append((r,c))
+
+        while q:
+            row, col = q.popleft()
+            directions = [[1,0],[-1,0],[0,1],[0,-1]]
+
+            for dr, dc in directions:
+                r,c = row+dr, col+dc
+
+
+
+
+
+    count = 0
+    rows = len(grid)
+    columns = len(grid[0])
+    visited = set()
+
+    for r in range(rows):
+
+        for c in range(columns):
+            if grid[r][c] == '1' and (r,c) not in visited:
+                bfs(r,c)
+                count += 1
+
+
+    return count
