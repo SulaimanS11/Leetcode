@@ -22,7 +22,7 @@ def numIslands(self, grid -> int):
         # not a while loop like i though it is a recursive alg obviously
 
 
-        if i < 0 or j < 0 or i > m or j > n or grid[i][q] != '1':
+        if i < 0 or j < 0 or i >= m or j >= n or grid[i][q] != '1':
             return
 
         else:
