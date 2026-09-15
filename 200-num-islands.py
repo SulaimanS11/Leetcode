@@ -22,11 +22,11 @@ def numIslands(self, grid -> int):
         # not a while loop like i though it is a recursive alg obviously
 
 
-        if i < 0 or j < 0 or i > m or j > n:
+        if i < 0 or j < 0 or i > m or j > n or grid[i][q] != '1':
             return
 
         else:
-            current_pos = 0
+            current_pos = 'o'
 
             bfs(i,j+1)
             bfs(i,j-1)
