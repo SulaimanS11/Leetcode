@@ -1,45 +1,54 @@
-nums = [-4,-1,0,3,10]
-Output = [0,1,9,16,100]
+def sortedSquares(self, nums: list[int]) -> list[int]:
+        # find ind of >= 0
+        # make neg val list, flip all vals to pos
+        # insert into sorted positive list in ologn time bin search and insert
 
-# find first index that is 0 or higher
-# flip sign of all numbers before that
-# insert into new list using ologn sort
-#
-#
+        if nums[0] >= 0:
+            return [n*n for n in nums]
 
-# pos of first n >= 0
-num_of_pos = None
-for c,v in nums:
-    if v >= 0:
-        num_of_pos = c
-        break
+        # step 1
+        ind_pos = None
+        for c,v in enumerate(nums):
+            if v >= 0:
+                ind_pos = c
+                break
+        
+        if ind_pos == None:
+            bob = [n*n for n in nums]
+            bob.reverse()
+            return bob
 
-# list of negatives flipped to positive
-neg = []
-for n in nums[:c]:
-    neg.append(abs(n))
+        # step 2
+        to_insert = [abs(n) for n in nums[:ind_pos]]
+
+        # step 3
+        def bsort(ins, list_pos):   
+            l = 0
+            h = len(list_pos)
 
 
+            while l < h:
+                
+                mid = (l+h) // 2
 
-# create sort alg to go through as insert the neg list into the sorted remaining positive numbers
-#
-ret = [nums[c:]]
-[0,3,10]
-4, 1
-def bsort(b, listy):
-    
-    low = 0
-    high = len(listy)
-    
-    while low < high:
+                if ins > list_pos[mid]:
+                    l = mid + 1
+                
+                else:
+                    h = mid
 
-        mid = (low + high) // 2
+            return l
 
-        if listy[mid] < b:
-            low = mid + 1
-        else:
-            high = mid
-    return low
+        
+        # step 4
+        list_ret = nums[ind_pos:]
+        i = 0
+
+        for n in to_insert:
+            ins = bsort(n, list_ret)
+            list_ret.insert(ins, n)
+        
+        return [n*n for n in list_ret]
 
 
 
