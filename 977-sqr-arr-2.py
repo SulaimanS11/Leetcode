@@ -52,7 +52,7 @@ def sortedSquares(self, nums: list[int]) -> list[int]:
                 i+=1
             else:
                 merged_list.append(list_ret[j])
-                    j+=1
+                j+=1
 
         merged_list.extend(to_insert[i:])
         merged_list.extend(list_ret[j:])
