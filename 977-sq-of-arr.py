@@ -4,8 +4,7 @@ Output = [0,1,9,16,100]
 
 
 
-bob = [n * n for n in nums]
-bob.sort()
+bob = sorted([n * n for n in nums])
 
 print(bob == Output)
 
