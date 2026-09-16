@@ -20,7 +20,7 @@ def sortedSquares(self, nums: list[int]) -> list[int]:
 
         # step 2
         to_insert = [abs(n) for n in nums[:ind_pos]]
-
+        to_insert.reverse()
         # step 3
         def bsort(ins, list_pos):   
             l = 0
@@ -42,12 +42,23 @@ def sortedSquares(self, nums: list[int]) -> list[int]:
         
         # step 4
         list_ret = nums[ind_pos:]
-        i = 0
-
-        for n in to_insert:
-            ins = bsort(n, list_ret)
-            list_ret.insert(ins, n)
+        merged_list = []
         
+        i,j = 0,0
+
+        while i < len(to_insert) and j < len(list_ret):
+            if to_insert[i] < list_ret[j]:
+                merged_list.append(to_insert[i])
+                i+=1
+            else:
+                merged_list.append(list_ret[j])
+                    j+=1
+
+        merged_list.extend(to_insert[i:])
+        merged_list.extend(list_ret[j:])
+
+
+
         return [n*n for n in list_ret]
 
 
