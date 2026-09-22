@@ -16,7 +16,7 @@ for c,v in enumerate(nums):
     if v > 0:
         break
     
-    if nums[c] == nums[c+1]:
+    if c>0 and nums[c] == nums[c-1]:
         continue
 
 
