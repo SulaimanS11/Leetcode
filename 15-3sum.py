@@ -16,6 +16,11 @@ for c,v in enumerate(nums):
     if v > 0:
         break
     
+    if nums[c] == nums[c+1]:
+        continue
+
+
+
     l = c+1
     r = len(nums)-1
     while l < r:
@@ -35,6 +40,7 @@ for c,v in enumerate(nums):
             while l < r and (nums[r] == nums[r-1]):
                 r-=1
             l+=1
+            r-=1
 
 
 
