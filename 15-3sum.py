@@ -28,13 +28,9 @@ for c,v in enumerate(nums):
             r -=1
 
         else:
-            ret.append([v,nums[l],nums[r]])
+            ret.append([v,nums[l],nums[r]]) if [v,nums[l],nums[r]] not in ret else None
             
-            # nether of those work because we need to check individually if l+=1 works still and if r-=1 works still individually
-            # l += 1
-            # r -= 1
-
-
+            l += 1
 
 
 
