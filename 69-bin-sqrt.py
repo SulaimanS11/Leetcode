@@ -24,7 +24,7 @@ while l < r:
     m = l + (r - l) // 2
 
     if ( m*m ) > x:
-        r = r - 1
+        r = m - 1
 
     elif (m*m) < x:
         ret = m
