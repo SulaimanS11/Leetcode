@@ -1,4 +1,4 @@
-x = 5
+x = 16
 
 l = 0
 r = x
@@ -18,9 +18,15 @@ r = x
 # another error found r should decrement by 1 or become 1 less than m which makes more sense
 #
 
+# x = 16 is giving 3 for God knows why. ret = 0, m = 8, r = 7, m = 3 < x, ret = 3 l = 4, m = 4 + (7-4) // 2 = 4 + 1 = 5
+# m = 5 l = 4 r = 7
+# r = 5-1=4
+# l = r so breaks on when its supposed to work rip
+# while l <= r then that works
+
 ret = 0
 
-while l < r:
+while l <= r:
     m = l + (r - l) // 2
 
     if ( m*m ) > x:
