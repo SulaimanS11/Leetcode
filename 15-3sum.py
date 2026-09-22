@@ -46,3 +46,32 @@ for c,v in enumerate(nums):
 
 
 print(ret)
+
+
+
+# i found this and i want to look at it later
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+        cnt = Counter(nums)
+
+        ans = []
+        if cnt[0] >= 3:
+            ans.append([0, 0, 0])
+
+        uniq = list(set(nums))
+        uniq.sort()
+        rb = len(uniq) - 1
+        for l in uniq:
+            if l >= 0:
+                break
+            rb = bisect.bisect_right(uniq, -l * 2)-1
+            for ri in range(rb, -1, -1):
+                r = uniq[ri]
+                m = -(l + r)
+                if m > r:
+                    break
+                if m in cnt:
+                    dbl = m==l or m==r
+                    if dbl and cnt[m]>=2 or not dbl:
+                        ans.append([l, m, r])
+        return ans
