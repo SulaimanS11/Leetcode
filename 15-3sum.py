@@ -13,12 +13,11 @@ r = len(nums)-1
 
 ret = []
 for c,v in enumerate(nums):
-    
-    if v >= 0:
+    if v > 0:
         break
     
     l = c+1
-    
+    r = len(nums)-1
     while l < r:
         sums = v +nums[l]+nums[r]
         if sums < 0:
@@ -28,9 +27,14 @@ for c,v in enumerate(nums):
             r -=1
 
         else:
-            ret.append([v,nums[l],nums[r]]) if [v,nums[l],nums[r]] not in ret else None
+            ret.append([v,nums[l],nums[r]])
             
-            l += 1
+            while l < r and (nums[l] == nums[l+1]):
+                l += 1
+            
+            l+=1
+
+return ret
 
 
 
