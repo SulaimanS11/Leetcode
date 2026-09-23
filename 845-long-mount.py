@@ -4,8 +4,7 @@
 
 
 
-arr = [1,7,4]
-
+arr = [2,2,2]
 
 l = 0
 r = len(arr)-1
@@ -18,11 +17,16 @@ r = len(arr)-1
 # continue until center then update return value and return
 #
 count = 0
-while l < r:
+
+while l <= r:
     if arr[l] < arr[l+1] and arr[r] < arr[r-1]:
         l +=1
         r-=1
+        count +=2
+    
+    elif l == r:
         count +=1
+        break
 
     else:
         break
