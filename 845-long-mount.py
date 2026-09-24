@@ -22,7 +22,10 @@ while p+1 <= bob:
 
         if count > maxi:
             maxi=count
-
+    count = 0
     p+=1
 
+
+
+print(maxi)
 
