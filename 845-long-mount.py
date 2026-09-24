@@ -1,35 +1,28 @@
-# two pointers
-# go inward keep count
-# 
-
-
-
-arr = [2,2,2]
+arr = [0,0,0,0,0,0,1,0,0,0,0,0,4,6,8]
 
 l = 0
-r = len(arr)-1
-
-
-# my idea is to go inward
-# if l < l+1 and r > r-1
-# go inward one
-# if one is not then move that one inward and reset count
-# continue until center then update return value and return
-#
+r = 0
+p = 1
 count = 0
+maxi = 0
+bob = len(arr)-1
 
-while l <= r:
-    if arr[l] < arr[l+1] and arr[r] < arr[r-1]:
-        l +=1
-        r-=1
-        count +=2
-    
-    elif l == r:
-        count +=1
-        break
+while p+1 <= bob:
+    if arr[p] > arr[p-1] > arr[p+1]:
+        l = p-1
+        r = p+1
 
-    else:
-        break
+        while l>0 or (l-1)>=0 and arr[l] > arr[l-1]:
+            l-=1
+            count+=1
+            
+        while r<bob or (r+1)<=bob and arr[r]>arr[r+1]:
+            r+=1
+            count+=1
+
+        if count > maxi:
+            maxi=count
+
+    p+=1
 
 
-print(count)
