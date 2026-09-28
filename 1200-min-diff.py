@@ -21,7 +21,7 @@ l = 0
 r = 1
 
 min_list = []
-min_num = 9999
+min_num = abs(arr[1]-arr[0])
     
 while l < bob and r < bob:
     
@@ -29,12 +29,12 @@ while l < bob and r < bob:
     # if same then append
     # else move forward
     marcus = abs(arr[r] - arr[l]) 
-    if  marcus < min_num:
+    if marcus < min_num:
         min_num = marcus
-        min_list = [[l,r]]
+        min_list = [[arr[l],arr[r]]]
 
     if marcus == min_num:
-        min_list.append([l,r])
+        min_list.append([arr[l],arr[r]])
     
     if marcus > min_num:
         l = r
