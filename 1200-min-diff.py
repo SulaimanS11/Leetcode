@@ -21,7 +21,7 @@ l = 0
 r = 1
 
 min_list = []
-min_num = abs(arr[1]-arr[0])
+min_num = float('inf')
     
 while l < bob and r < bob:
     # if lower than min num
