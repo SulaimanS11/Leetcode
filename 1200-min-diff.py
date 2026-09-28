@@ -24,7 +24,6 @@ min_list = []
 min_num = abs(arr[1]-arr[0])
     
 while l < bob and r < bob:
-    print(arr[l],arr[r])
     # if lower than min num
     # if same then append
     # else move forward
