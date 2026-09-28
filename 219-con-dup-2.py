@@ -25,7 +25,7 @@ for c, v in enumerate(nums):
     mydict[v] = c
 
 
-print('skinny penis')
+print('nooo')
 
 
 
