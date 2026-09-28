@@ -15,14 +15,15 @@ k = 3
 mydict = {}
 for c, v in enumerate(nums):
     bob = mydict.get(v)
-    if not bob:
+    if v not in mydict:
         mydict[v] = c
         continue
 
-    if abs(c - bob) <= k:
+    if v in mydict and abs(c - bob) <= k:
         print('yay')
         break
     mydict[v] = c
+    
 
 
 print('nooo')
