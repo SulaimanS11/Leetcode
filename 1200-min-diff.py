@@ -12,9 +12,9 @@
 
 
 
-arr = [3,8,-10,23,19,-4,-14,27]
-
-
+arr = [40,11,26,27,-20]
+#     [-14,-10,-4,3,8,19,23,27]
+#     [-4,0,4]
 arr.sort()
 bob = len(arr)
 l = 0
@@ -24,7 +24,7 @@ min_list = []
 min_num = abs(arr[1]-arr[0])
     
 while l < bob and r < bob:
-    
+    print(arr[l],arr[r])
     # if lower than min num
     # if same then append
     # else move forward
@@ -33,12 +33,10 @@ while l < bob and r < bob:
         min_num = marcus
         min_list = [[arr[l],arr[r]]]
 
-    if marcus == min_num:
+    elif marcus == min_num:
         min_list.append([arr[l],arr[r]])
     
-    if marcus > min_num:
-        l = r
-
+    l+=1
     r += 1
 
 print(min_list)
