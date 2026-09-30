@@ -8,11 +8,12 @@ total = 0
 
 for c,v in enumerate(nums):
     
+    total += v
+
     if total >= target:
         print(c+1)
         break
-        # return c+1
+        # return c
 
-    total += v
 
 
