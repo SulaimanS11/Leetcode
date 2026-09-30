@@ -16,4 +16,4 @@ for c,v in enumerate(nums):
         # return c
 
 
-
+print(0)
