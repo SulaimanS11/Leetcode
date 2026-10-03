@@ -21,7 +21,7 @@ total = 0
 min_sub = 0
 
 # looping through nums
-for c, v in nums:
+for c, v in enumerate(nums):
     total += v      # adding v to total each interation until total >= target
     
     # when at >= target
