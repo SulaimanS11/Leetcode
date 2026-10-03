@@ -28,9 +28,9 @@ for c, v in enumerate(nums):
     if total >= target:
         # update min_sub array
         if min_sub == 0:
-            min_sub = r - l + 1
+            min_sub = c - l + 1
         else:
-            min_sub = min(min_sub, l)
+            min_sub = min(min_sub, c - l + 1)
         # try and get less than target again so we can continue finding the smallest sub array till the end of the arr
         while total >= target:
             total -= nums[l]
