@@ -36,6 +36,9 @@ for c, v in enumerate(nums):
             total -= nums[l]
             l += 1
 
+            if total >= target:
+                min_sub = min(min_sub, c - l + 1)
+
 
 print(min_sub)
 
