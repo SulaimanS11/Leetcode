@@ -6,25 +6,38 @@ target = 213
 # so two pointers, 
 # move the pointer that is smallest in until its smaller than or equal to the target
 #
-l=0
-r=len(nums)-1
+# This does NOT work
 
-if sum(nums) < target:
-    return 0
 
-while True:
-    if sum(nums[l:r+1]) >= target:
-        if nums[l] < nums[r]:
-            l+=1
-            if sum(nums[l:r+1]) > target:
-                return r - (l-1)
+
+
+# ok so new plan, two pointers
+# a for loop will be the right pointer and left init to 0
+# increase size of sub array until its larger than target
+# then decrease l until its smaller than t and continue asudhiudhsaiudh
+
+l = 0
+total = 0
+min_sub = 0
+
+# looping through nums
+for c, v in nums:
+    total += v      # adding v to total each interation until total >= target
+    
+    # when at >= target
+    if total >= target:
+        # update min_sub array
+        if min_sub == 0:
+            min_sub = r - l + 1
         else:
-            r-=1
-            if sum(nums[l:r+1]) > target:
-                return (r+1) - l
-return 0    
+            min_sub = min(min_sub, l)
+        # try and get less than target again so we can continue finding the smallest sub array till the end of the arr
+        while total >= target:
+            total -= nums[l]
+            l += 1
 
 
+print(min_sub)
 
 
 
