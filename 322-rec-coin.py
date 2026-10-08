@@ -48,22 +48,52 @@ the non working values are still a question to me
 
 '''
 
+'''
+ok so my new method can use return 0 as its base case
+this way it always needs to bubble down to 0 since it needs to equal the target
+if it does not we can exit the loop and return a failure flag
+
+
+
+the thought is that we go through each number and find the minimum amount of coins it takes for that and lower to be met
+
+so for 5 with coins 2 and 1
+we go to 3 then 1 then -1 and return failure all the way up,
+
+
+so if it was 5 with 1 2
+then we could find 4 which would find 3 2 1 which would find 0 then return 1 + 1 + 1 + 1 + 1
+
+we are looping now so we need to keep track of the solution with the least amount of coins per function call
+
+create a temp var to keep track of the least per function
+
+will bubble upward
+
+
+so for 5 then 1 would be 0+1 1+1 2+1 3+1 4+1 then we loop to 2 then then it would be 
+
+-so we need a temp variable to store the minimums
+-maybe sort the list of coins
+-we need a base case of 0
+-and we need an end case that returns the min coins or inf if we cannot sum to it that we can convert later
+
+'''
 
 def min_coins(coins: list[int], target: int) -> int:
-    coins.sort()
-    if target == 0:
-        return 0
-    
-    lowest = float('inf')
+    if target == 0: return 0
+
+    temp_best = float('inf')
+
 
     for coin in coins:
-        if target - coin >=0:
+        if target - coin >= 0:
+            temp_best = min(temp_best, min_coins(coins, target-coin)+1)
 
-            lowest = min(lowest, min_coins(coins, target-coin) + 1)
-            
+    return temp_best 
 
 
-    return lowest if lowest <= target else float('inf')
-
-print(min_coins([5,2], 11))
-
+target = 2
+coins = [1,2]
+bob = min_coins(coins, target)
+print(bob)
