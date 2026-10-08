@@ -79,8 +79,11 @@ so for 5 then 1 would be 0+1 1+1 2+1 3+1 4+1 then we loop to 2 then then it woul
 -and we need an end case that returns the min coins or inf if we cannot sum to it that we can convert later
 
 '''
+target = 2
+coins = [1,2]
 
-def min_coins(coins: list[int], target: int) -> int:
+@cache
+def min_coins(target: int) -> int:
     if target == 0: return 0
 
     temp_best = float('inf')
@@ -88,12 +91,10 @@ def min_coins(coins: list[int], target: int) -> int:
 
     for coin in coins:
         if target - coin >= 0:
-            temp_best = min(temp_best, min_coins(coins, target-coin)+1)
+            temp_best = min(temp_best, min_coins(target-coin)+1)
 
     return temp_best 
 
+bob = min_coins(amount)
+print(bob) if bob <= amount else -1
 
-target = 2
-coins = [1,2]
-bob = min_coins(coins, target)
-print(bob)
