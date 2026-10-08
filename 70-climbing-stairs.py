@@ -19,6 +19,7 @@
 
     '''
 n = 6
+@cache
 def stairs_com(n:int) -> int:
     if n == 0:
         return 1 # means we reached the base case, so a valid branch
