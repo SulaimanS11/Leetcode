@@ -1,4 +1,4 @@
-
+# allows for memoization
 @cache
 def fib(self, n: int) -> int:
     if n == 1:
@@ -8,4 +8,4 @@ def fib(self, n: int) -> int:
 
     return fib(n-1) + fib(n-2)
 
-# this one is very easy, its in the description
+# this one is very easy, it in the description
