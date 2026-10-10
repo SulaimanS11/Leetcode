@@ -23,6 +23,7 @@ def letterCasePermutation(self, s: str) -> list[str]:
     def perm(word_app:str = '', i:int = 0) -> str:
         if i == len(s):
             ret_list.append(word_app)
+            return
 
         if s[i].isalpha():
             perm(word_app + s[i].upper(), i+1)
