@@ -20,7 +20,7 @@ def letterCasePermutation(self, s: str) -> list[str]:
 
 
 
-    def perm(word_app:str = '', i:int = 0) -> str:
+    def perm(word_app:str, i:int) -> None:
         if i == len(s):
             ret_list.append(word_app)
             return
