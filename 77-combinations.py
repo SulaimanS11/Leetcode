@@ -7,7 +7,7 @@ def backtrack_combination(ind, path:list):
         ret_list.append(path[:])
         return
     
-    for number in range(1,n+1):
+    for number in range(ind,n+1):
         path.append(number)
         backtrack_combination(number+1, path)
         path.pop()
