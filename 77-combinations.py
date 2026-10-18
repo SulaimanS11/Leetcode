@@ -1,14 +1,15 @@
-n = 4, k = 2
+n = 4
+k = 2
 ret_list = []
 
 def backtrack_combination(ind, path:list):
-    if ind == length:
+    if len(path) == k:
         ret_list.append(path[:])
         return
     
-    for number in range(1,n):
+    for number in range(1,n+1):
         path.append(number)
-        backtrack_combination()
+        backtrack_combination(number+1, path)
         path.pop()
 
 """
@@ -25,3 +26,5 @@ def backtrack_combination(ind, path:list):
 
 
     """
+backtrack_combination(1,[])
+print(ret_list)
