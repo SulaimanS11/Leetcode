@@ -26,7 +26,7 @@ def backtrack(start,end):
         return
 
     for i in range(start, end): # 0 1 -- 0 0 = 0 0 -- back -- ret 01 -- 0 1 = 1 0
-        nums[start], nums[i] = nums[i], nums[start]
+        nums[start], nums[i] = nums[i], nums[start] # learnt that this double assignment saves space by not needing temps and swapping vals
         backtrack(start+1,end)
         nums[start], nums[i] = nums[i], nums[start]
 result=[]
