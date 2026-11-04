@@ -9,14 +9,19 @@ return_list = []
 
 temp = []
 
-# loop through each index with all other indexes
-# 
-for c,v in enumerate(nums):
-    temp = []
-    temp.append(v)
-    for l,w in enumerate(nums):
-        if l == c:
-            continue
-        temp.append(w)
+''' loop through each index with all other indexes
+# 1 2 3 | 1 3 2 | 
+#
+# reverse list after each loop?
 
+base cases?
+- len == 1 return
+- len == 0 return []
 
+'''
+
+def backtrack(start,end):
+    if start == end:
+        return_list.append(nums[:])
+        return
+    for i in range(start, end):
