@@ -24,4 +24,11 @@ def backtrack(start,end):
     if start == end:
         return_list.append(nums[:])
         return
-    for i in range(start, end):
+
+    for i in range(start, end): # 0 1 -- 0 0 = 0 0 -- back -- ret 01 -- 0 1 = 1 0
+        nums[start], nums[i] = nums[i], nums[start]
+        backtrack(start+1,end)
+        nums[start], nums[i] = nums[i], nums[start]
+result=[]
+backtrack(0,len(nums))
+
