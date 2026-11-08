@@ -28,7 +28,7 @@ linkNode = ListNode()
 linkNode.next = head
 
 curr = head
-prev = head
+prev = linkNode 
 while curr: # while current means that it will only terminate once curr is equal to null itsself, may need to switch to curr.next to deal with a null assignment
     # new thoughts make a linkNode pointing to list node
 # make that next = head, then traverse with curr
