@@ -19,10 +19,11 @@ new_head = None
 curr = head
 
 while curr:
-    curr = curr.next
+    
     c_node = copy.copy(curr)
     c_node.next = new_head
     new_head = c_node
+    curr = curr.next
 
 
 
