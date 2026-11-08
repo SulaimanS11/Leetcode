@@ -15,13 +15,15 @@ copy node as head
 connect new node to head and rename lastest node as head
 keep going till pointer of initial ll is null
 """
-pointer = head
-new_head = pointer.copy()
+new_head = None
+curr = head
+
+while curr:
+    curr = curr.next
+    c_node = copy.copy(curr)
+    c_node.next = new_head
+    new_head = c_node
 
 
-while pointer and pointer.next:
-    pointer = pointer.next
-    temp_p = pointer.copy()
-    temp_p.next = new_head
 
-return temp_p
+return new_head
