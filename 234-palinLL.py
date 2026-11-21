@@ -48,7 +48,7 @@ while front and front.next:
 while head and mid and mid.next and head.next:
 
 
-    if mid != head:
+    if mid.value != head.value:
         return False
 
     mid = mid.next
