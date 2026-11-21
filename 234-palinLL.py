@@ -36,19 +36,19 @@ while fast and fast.next:
 front = mid.next
 middle = mid
 back = mid
-
-while front and front.next:
+# reversing needs every node to be checked if i do front.next then i skip tha last node
+while front:
     middle = front
     front = front.next
     
     middle.next = back
 
     back = middle
+# same here .next would skip the check on the last node
+while back:
 
-while head and mid and mid.next and head.next:
 
-
-    if mid.value != head.value:
+    if back != head:
         return False
 
     mid = mid.next
