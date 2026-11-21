@@ -40,5 +40,17 @@ back = mid
 while front and front.next:
     middle = front
     front = front.next
+    
+    middle.next = back
+
+    back = middle
+
+while head and mid and mid.next and head.next:
 
 
+    if mid != head:
+        return False
+
+    mid = mid.next
+    head = head.next
+return True
