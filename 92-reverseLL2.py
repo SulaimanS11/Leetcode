@@ -29,6 +29,7 @@ we need 3 pointers for the reversal algorithm: prev front curr
 
 then 2 for before_left and after_right
 
+oh, we need nodes for the traversal algorithm or we can just use our 3 for the reversal, just traverse in n and n-1 indicies
 
 edge cases i can think of:
     
@@ -42,7 +43,28 @@ edge cases i can think of:
 
 '''
 
+left_index = None
+right_index = None
+
 prev = None
 curr = None
-front = 
+front = head
 
+# traverse till we find left
+while front != left:
+    prev = front
+    curr = front
+    front = front.next
+
+# start the reversal process
+left_index = prev
+while front:
+    curr = front
+    
+    front = front.next
+
+    curr.next = prev
+
+    prev = curr
+
+return head
