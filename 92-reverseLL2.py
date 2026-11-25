@@ -47,19 +47,20 @@ dumdum = ListNode(0,head)
 left_index = None
 right_index = None
 
-prev = dumdum
+prev = None 
 curr = dumdum 
 front = head
-
+index = 1
 # traverse till we find left
-while front.val != left:
+while index != left:
     curr = front
     front = front.next
+    index += 1
 
 # start the reversal process
 new_front = front
 left_index = curr
-while prev.val <= right:
+while index <= right:
     # dunno what to do about this
     # need to make it not instantly flip the first one
     # dunno
@@ -72,6 +73,8 @@ while prev.val <= right:
     curr.next = prev
 
     prev = curr
+
+    index += 1
 
 new_front.next = front
 left_index.next = prev
