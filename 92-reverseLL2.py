@@ -58,7 +58,7 @@ while front != left:
 
 # start the reversal process
 left_index = prev
-while front:
+while front != right:
     curr = front
     
     front = front.next
