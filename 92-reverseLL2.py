@@ -42,6 +42,7 @@ edge cases i can think of:
     reverse of 0 nodes
 
 '''
+dumdum = ListNode(0,head)
 
 left_index = None
 right_index = None
@@ -58,7 +59,7 @@ while front.val != left:
 # start the reversal process
 new_front = front
 left_index = curr
-while front.val <= right:
+while prev.val <= right:
     # dunno what to do about this
     # need to make it not instantly flip the first one
     # dunno
