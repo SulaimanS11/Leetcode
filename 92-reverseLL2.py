@@ -52,19 +52,17 @@ front = head
 
 # traverse till we find left
 while front.val != left:
-    prev = front
     curr = front
     front = front.next
 
 # start the reversal process
-left_index = prev
+left_index = curr
 while front.val != right:
     # dunno what to do about this
     # need to make it not instantly flip the first one
     # dunno
-
-
-
+    # found it, just dont update prev lol oh wait
+    # yea that works
     curr = front
     
     front = front.next
