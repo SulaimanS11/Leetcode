@@ -47,8 +47,8 @@ dumdum = ListNode(0,head)
 left_index = None
 right_index = None
 
-prev = None
-curr = None
+prev = dumdum
+curr = dumdum 
 front = head
 
 # traverse till we find left
@@ -78,4 +78,4 @@ left_index.next = prev
 
 
 
-return head
+return dumdum.next
