@@ -37,6 +37,7 @@ while front1 and front2:
 
 if front1:
     new_head.next = front1
-new_head.next = front2
+if front2:
+    new_head.next = front2
 
 return nh_p
