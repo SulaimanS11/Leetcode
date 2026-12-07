@@ -6,8 +6,7 @@ append lesser to the start of the new list
 
 continue till done
 '''
-if not list1:
-    return list2
+if not list1 or not list2: return list1 or list2
 
 
 front1 = list1
@@ -33,6 +32,8 @@ while front1 and front2:
     else:
         new_head.next = front2
         front2 = front2.next
+
+    new_head = new_head.next
 
 if front1:
     new_head.next = front1
