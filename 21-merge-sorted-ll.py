@@ -6,6 +6,9 @@ append lesser to the start of the new list
 
 continue till done
 '''
+if not list1:
+    return list2
+
 
 front1 = list1
 front2 = list2
