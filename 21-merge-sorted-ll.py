@@ -7,8 +7,8 @@ append lesser to the start of the new list
 continue till done
 '''
 
-front1 = list1.head
-front2 = list2.head
+front1 = list1
+front2 = list2
 
 # assign a new head to work with
 #
