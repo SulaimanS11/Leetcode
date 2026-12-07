@@ -23,7 +23,7 @@ else:
 
 nh_p = new_head
 
-while front1 or front2:
+while front1 and front2:
     if front1.val <= front2.val:
         new_head.next = front1
         front1 = front1.next
