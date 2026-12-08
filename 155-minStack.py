@@ -20,7 +20,7 @@ class MinStack:
         return self.stack[self.stack[-1]] 
 
     def getMin(self) -> int:
-        return min(self.stack)
+        return self.minStack[-1]
 
 """ for future suly, the min stack grows with the normal stack
 that way the min position is saved through the len of the stack itsself
