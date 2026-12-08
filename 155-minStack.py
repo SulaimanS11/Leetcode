@@ -22,7 +22,10 @@ class MinStack:
     def getMin(self) -> int:
         return min(self.stack)
 
-
+""" for future suly, the min stack grows with the normal stack
+that way the min position is saved through the len of the stack itsself
+the new min will get appended and added ontop, if that gets removed
+then the old min keeps its place and its position"""
 # Your MinStack object will be instantiated and called as such:
 # obj = MinStack()
 # obj.push(value)
