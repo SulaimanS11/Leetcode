@@ -25,14 +25,14 @@ edge cases to think about:
 stack = []
 length = len(tokens)
 pointer = 0
-operands = ["*", "/","+"]
+operands = ["*", "/","+","-"]
 
 while pointer < length:
     bob = tokens[pointer]
     if bob in operands:
         op_r = stack.pop()
         op_l = stack.pop()
-        val = eval(f'{op_l}{bob}{op_r}')
+        val = int(eval('op_l bob op_r'))
         stack.append(val)
 
     else:
