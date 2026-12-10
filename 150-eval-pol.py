@@ -17,5 +17,27 @@ need to keep in mind that the last one popped from the stack is on the left side
 pop 1 goes to operand_right
 pop 2 goes to operand_left
 
-
+edge cases to think about:
+- list <= 2
+- 
 '''
+
+stack = []
+length = len(tokens)
+pointer = 0
+operands = ["*", "/","+"]
+
+while pointer < length:
+    bob = tokens[pointer]
+    if bob in operands:
+        op_r = stack.pop()
+        op_l = stack.pop()
+        val = eval(f'{op_l}{bob}{op_r}')
+        stack.append(val)
+
+    else:
+        stack.append(tokens[pointer])
+
+    pointer+=1
+
+return val
