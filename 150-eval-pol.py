@@ -24,6 +24,7 @@ edge cases to think about:
 
 stack = []
 length = len(tokens)
+if length <= 1: return int(tokens[0])
 pointer = 0
 operands = ["*", "/","+","-"]
 
