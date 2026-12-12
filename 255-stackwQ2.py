@@ -18,9 +18,9 @@ and so on
 
 range of len(Q) so 0 1 2
 0 1 2
-1 2 0
-2 1 0
-1 0 2
+1 2 0 - 0
+2 0 1 - 1 // so we need to stop here to get last elem, ie len(Q) - 1
+1 2 0 - 2 // back to the start
 """
 from collections import deque
 class MyStack:
@@ -33,13 +33,18 @@ class MyStack:
 
     def pop(self) -> int:
         # loop through to end of Q
-        for iteration in range(len(self.Q)):
+        for iteration in range(len(self.Q)-1):
             n = self.Q.popleft()
             self.Q.append(n)
-        return self.Q.pop()
+        n = self.Q.popleft()
         return n
     def top(self) -> int:
-        return self.Q[-1]
+        for iteration in range(len(self.Q)-1):
+            n = self.Q.popleft()
+            self.Q.append(n)
+        n = self.Q.popleft()
+        self.Q.append(n)
+        return n
 
     def empty(self) -> bool:
         return not self.Q
