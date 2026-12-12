@@ -32,3 +32,40 @@ ok ill go with this for now
 
 
 '''
+
+
+def __init__(self):
+    self.headDeq = deque()
+    self.bDeq = deque()
+
+def push(self, x: int) -> None:
+    if headDeq:
+        old = self.headDeq.pop()
+        self.bDeq.appendLeft(old)
+
+    self.headDeq.append(x)
+    
+def pop(self) -> int:
+# remove from headDeq, then cycle through body into head out of head until 1 left
+# remove from head
+    ret = self.headDeq.pop()
+
+    # cycle through body
+    while self.bDeq:
+        bob = self.bDeq.pop()
+        headDeq.appendLeft(bob)
+
+    # cycle through head until 1 left
+    while len(self.headDeq) > 1:
+        bob = self.headDeq.pop()
+        self.bDeq.appendLeft(bob)
+
+    return ret
+    
+def top(self) -> int:
+    return self.headDeq[0]
+
+def empty(self) -> bool:
+    return if headDeq
+
+
