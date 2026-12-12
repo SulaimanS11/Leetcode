@@ -53,12 +53,12 @@ def pop(self) -> int:
     # cycle through body
     while self.bDeq:
         bob = self.bDeq.pop()
-        headDeq.appendLeft(bob)
+        self.headDeq.appendleft(bob)
 
     # cycle through head until 1 left
     while len(self.headDeq) > 1:
         bob = self.headDeq.pop()
-        self.bDeq.appendLeft(bob)
+        self.bDeq.appendleft(bob)
 
     return ret
     
@@ -66,7 +66,7 @@ def top(self) -> int:
     return self.headDeq[0]
 
 def empty(self) -> bool:
-    return bool(self.headDeq)
+    return not self.headDeq
 
 
 
