@@ -42,4 +42,4 @@ class MyStack:
         return self.Q[-1]
 
     def empty(self) -> bool:
-        return if not self.Q
+        return not self.Q
