@@ -39,7 +39,7 @@ def __init__(self):
     self.bDeq = deque()
 
 def push(self, x: int) -> None:
-    if headDeq:
+    if self.headDeq:
         old = self.headDeq.pop()
         self.bDeq.appendLeft(old)
 
@@ -66,6 +66,7 @@ def top(self) -> int:
     return self.headDeq[0]
 
 def empty(self) -> bool:
-    return if headDeq
+    return bool(self.headDeq)
+
 
 
